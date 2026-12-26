@@ -1,0 +1,62 @@
+{
+  "name": "registro",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "node --test --experimental-strip-types test/unit.test.ts",
+    "test:e2e": "node test/e2e.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^6.0.0",
+    "@fontsource-variable/instrument-sans": "^6.0.0",
+    "@univerjs/core": "^1.7.0",
+    "@univerjs/data-validation": "^1.7.0",
+    "@univerjs/design": "^1.7.0",
+    "@univerjs/docs": "^1.7.0",
+    "@univerjs/docs-ui": "^1.7.0",
+    "@univerjs/engine-formula": "^1.7.0",
+    "@univerjs/engine-render": "^1.7.0",
+    "@univerjs/find-replace": "^1.7.0",
+    "@univerjs/network": "^1.7.0",
+    "@univerjs/presets": "^1.7.0",
+    "@univerjs/rpc": "^1.7.0",
+    "@univerjs/sheets": "^1.7.0",
+    "@univerjs/sheets-conditional-formatting": "^1.7.0",
+    "@univerjs/sheets-conditional-formatting-ui": "^1.7.0",
+    "@univerjs/sheets-data-validation": "^1.7.0",
+    "@univerjs/sheets-data-validation-ui": "^1.7.0",
+    "@univerjs/sheets-filter": "^1.7.0",
+    "@univerjs/sheets-filter-ui": "^1.7.0",
+    "@univerjs/sheets-find-replace": "^1.7.0",
+    "@univerjs/sheets-formula": "^1.7.0",
+    "@univerjs/sheets-formula-ui": "^1.7.0",
+    "@univerjs/sheets-numfmt": "^1.7.0",
+    "@univerjs/sheets-numfmt-ui": "^1.7.0",
+    "@univerjs/sheets-sort": "^1.7.0",
+    "@univerjs/sheets-sort-ui": "^1.7.0",
+    "@univerjs/sheets-ui": "^1.7.0",
+    "@univerjs/ui": "^1.7.0",
+    "exceljs": "^4.4.0",
+    "hash-wasm": "^4.13.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "rxjs": "^7.8.2"
+  },
+  "overrides": {
+    "@types/node": "$@types/node"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}

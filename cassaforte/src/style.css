@@ -1,0 +1,80 @@
+/*
+ * SISTEMA GRAFICO "Registro"
+ * Direzione: editoriale-minimale, il libro contabile. Carta verdina rigata,
+ *   inchiostro bottiglia, un solo tocco d'ocra per la cella attiva.
+ * Caratteri: Bricolage Grotesque (titoli) + Instrument Sans (testo).
+ * Spaziatura: scala da 4px di Tailwind; margine pagina 20px; bersagli >= 48px.
+ * Raggi: 10px controlli, 20px pannelli. Movimento: 350ms, curva morbida.
+ */
+@import 'tailwindcss';
+@import '@fontsource-variable/bricolage-grotesque/wght.css';
+@import '@fontsource-variable/instrument-sans/wght.css';
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-rule: var(--rule);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-cell: var(--cell);
+  --color-danger: var(--danger);
+  --font-display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --font-sans: 'Instrument Sans Variable', system-ui, sans-serif;
+  --radius-control: 10px;
+  --radius-panel: 20px;
+  --default-transition-duration: 350ms;
+  --default-transition-timing-function: cubic-bezier(.2, .7, .2, 1);
+}
+
+:root {
+  --paper: #f1f4ee; --surface: #ffffff; --ink: #15231d; --muted: #52635a; --rule: #d3dcd2;
+  --accent: #1b5743; --on-accent: #ffffff; --cell: #c98f12; --danger: #a4291c;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0f1613; --surface: #18211d; --ink: #e7eee9; --muted: #9fb0a7; --rule: #2c3933;
+    --accent: #83cfae; --on-accent: #0c1a14; --cell: #e9b949; --danger: #f49483;
+  }
+}
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body { background: var(--paper); color: var(--ink); font-family: var(--font-sans); overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  button { cursor: pointer; touch-action: manipulation; }
+  button:disabled { cursor: default; opacity: .5; }
+}
+
+@utility page { @apply mx-auto min-h-dvh w-full max-w-lg px-5 pt-[calc(env(safe-area-inset-top)+20px)] pb-[calc(env(safe-area-inset-bottom)+20px)]; }
+@utility btn { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-control px-5 font-semibold transition hover:brightness-110 active:scale-[.98]; }
+@utility btn-main { @apply btn bg-accent text-on-accent; }
+@utility btn-soft { @apply btn border border-rule bg-surface text-ink hover:border-accent; }
+@utility btn-icon { @apply grid size-12 shrink-0 place-items-center rounded-control text-ink transition hover:bg-rule/50 active:scale-95; }
+@utility row { @apply flex min-h-14 w-full items-center gap-3 rounded-control px-3 text-left transition hover:bg-rule/40 active:bg-rule/60; }
+
+/* La griglia del foglio dietro alle schermate di accesso */
+.ruled {
+  background-image: linear-gradient(var(--rule) 1px, transparent 1px), linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+  background-size: 88px 56px;
+  mask-image: linear-gradient(#000, transparent 62%);
+}
+/* Il campo segreto è una cella selezionata, con il suo quadratino in basso a destra */
+.cell { position: relative; border: 2px solid var(--rule); background: var(--surface); transition: border-color 350ms; }
+.cell:focus-within { border-color: var(--cell); }
+.cell::after { content: ''; position: absolute; right: -5px; bottom: -5px; width: 8px; height: 8px; background: var(--cell); border: 1px solid var(--paper); opacity: 0; transition: opacity 350ms; }
+.cell:focus-within::after { opacity: 1; }
+.cell input { outline: none; }
+.shake { animation: shake 350ms; }
+
+dialog { border: 0; padding: 0; margin: auto auto 0; width: 100%; max-width: 32rem; max-height: 88dvh; color: inherit; background: var(--surface); border-radius: var(--radius-panel) var(--radius-panel) 0 0; }
+dialog[open] { animation: up 350ms cubic-bezier(.2, .7, .2, 1); }
+dialog::backdrop { background: rgb(8 16 12 / .5); animation: fade 350ms; }
+.enter { animation: enter 450ms cubic-bezier(.2, .7, .2, 1) both; }
+
+@keyframes enter { from { opacity: 0; transform: translateY(10px); } }
+@keyframes up { from { transform: translateY(40%); opacity: 0; } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after, ::backdrop { animation-duration: 1ms !important; transition-duration: 1ms !important; } }
